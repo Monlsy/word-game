@@ -1,0 +1,321 @@
+/* Wordweave — a warm paper-and-ink loom: cream background, ink text, one gold
+   thread colour for the chain, one blue for hints. Big letters, readable at a
+   glance, even when the screenshot is shrunk. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f6f1e7;
+  color: #26221a;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#root { min-height: 100vh; }
+
+.app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 12px 22px 20px;
+}
+
+/* ---- header + HUD ---- */
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-bottom: 3px solid #26221a;
+  padding-bottom: 10px;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.tagline {
+  font-style: italic;
+  color: #6b6252;
+  font-size: 15px;
+}
+
+.hud {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.stat {
+  background: #fffdf6;
+  border: 2px solid #26221a;
+  border-radius: 8px;
+  padding: 6px 12px;
+  min-width: 86px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #6b6252;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* ---- panels ---- */
+.panel {
+  background: #fffdf6;
+  border: 2px solid #26221a;
+  border-radius: 12px;
+  padding: 26px 30px;
+  margin-top: 20px;
+  box-shadow: 5px 5px 0 #26221a;
+}
+
+.title-big {
+  margin: 0 0 6px;
+  font-size: 46px;
+  letter-spacing: 5px;
+}
+
+.subtitle {
+  margin: 0 0 18px;
+  font-size: 18px;
+  font-style: italic;
+  color: #4c4636;
+}
+
+.howto {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.howto-item {
+  display: flex;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid #d8cfb8;
+}
+
+.howto-head {
+  flex: 0 0 150px;
+  font-weight: bold;
+  font-size: 15px;
+  letter-spacing: 1px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.howto-body {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.fineprint {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: #6b6252;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ---- buttons ---- */
+.big-button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #fffdf6;
+  background: #26221a;
+  border: 2px solid #26221a;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.big-button:hover { background: #4c4636; }
+
+.ghost-button {
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #26221a;
+  background: #fffdf6;
+  border: 2px solid #26221a;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.ghost-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---- play screen ---- */
+.play-wrap { margin-top: 12px; }
+
+.wordbar {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  background: #26221a;
+  color: #fffdf6;
+  border-radius: 10px;
+  padding: 8px 18px;
+}
+
+.wordbar-label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #d8cfb8;
+}
+
+.wordbar-word {
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: 6px;
+  min-height: 32px;
+}
+
+.wordbar-mult {
+  margin-left: auto;
+  font-size: 15px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #f2c14e;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  max-width: 430px;
+  margin: 12px auto;
+}
+
+.tile {
+  aspect-ratio: 1;
+  font-size: 30px;
+  font-weight: bold;
+  font-family: Georgia, serif;
+  color: #26221a;
+  background: #fffdf6;
+  border: 2px solid #26221a;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 3px 3px 0 #d8cfb8;
+}
+
+.tile:hover { background: #fbf3d9; }
+
+.tile.traced {
+  background: #26221a;
+  color: #fffdf6;
+}
+
+.tile.traced::after {
+  content: attr(data-order);
+  position: absolute;
+  top: 3px;
+  right: 7px;
+  font-size: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #f2c14e;
+}
+
+.tile.thread {
+  border-color: #b8860b;
+  border-width: 4px;
+  background: #fdf0c0;
+  box-shadow: 0 0 0 3px #f2c14e, 3px 3px 0 #d8cfb8;
+}
+
+.tile.thread.traced {
+  background: #b8860b;
+  color: #fffdf6;
+}
+
+.tile.hinted {
+  background: #dbeafe;
+  border-color: #2563eb;
+}
+
+.tile.focused {
+  outline: 3px dashed #2563eb;
+  outline-offset: 2px;
+}
+
+.banner {
+  max-width: 560px;
+  margin: 0 auto 12px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.35;
+  border: 2px solid #26221a;
+  background: #fffdf6;
+  min-height: 42px;
+}
+
+.banner-good { background: #e3f2dd; border-color: #2e7d32; }
+.banner-bad { background: #fbe3e0; border-color: #b3261e; }
+.banner-warn { background: #fdf0c0; border-color: #b8860b; }
+
+.controls {
+  display: flex;
+  gap: 10px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.controls .big-button { flex: 2; }
+
+.found {
+  max-width: 560px;
+  margin: 12px auto 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.found-label {
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* ---- end screen ---- */
+.over-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.over-stats .stat { padding: 14px; }
+
+.over-stats .stat-value { font-size: 28px; }
+
+.found-words {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+/* ---- footer ---- */
+.foot {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: #6b6252;
+  font-family: Arial, Helvetica, sans-serif;
+}
